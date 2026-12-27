@@ -1,0 +1,67 @@
+/* Sur la piste ! */
+.game-piste .stage{position:relative;flex:1 1 0;min-height:210px;overflow:hidden}
+.game-piste .stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.game-piste .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.game-piste .names div{display:flex;background:#fff;border-radius:12px;border:2px solid var(--ink)}
+.game-piste .names input{flex:1;width:100%;border:0;background:none;padding:0 0 0 12px;height:46px;border-radius:12px;font-size:16px}
+.game-piste .names button{width:44px;background:none;font-size:22px}
+.game-piste .rules{font-size:16px;padding-left:20px;margin:0;display:grid;gap:4px}
+.game-piste .say{position:absolute;left:12px;right:12px;top:10px;text-align:center;color:var(--cream);font:400 27px/1.1 var(--show);pointer-events:none}
+.game-piste .say small{display:block;font:700 17px/1.4 var(--body)}
+.game-piste .stage>svg{transform:translateX(-19%)}
+.game-piste .flash{position:absolute;right:4%;top:54%;translate:0 -50%;width:min(43%,190px);aspect-ratio:1;border-radius:50%;background:var(--cream);border:5px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(60px,21vw,92px);line-height:1.1;pointer-events:none}
+.game-piste .flash small{font:800 17px/1.2 var(--body)}
+.game-piste .flash.wrong{background:#ff3b4e;color:#fff}
+@media(orientation:landscape) and (max-height:500px){.game-piste .flash{width:130px;font-size:58px}}
+.game-piste .time{height:10px;background:var(--ink)}
+.game-piste .time i{display:block;height:100%;background:var(--sun);transform-origin:left;transform:scaleX(0)}
+.game-piste .pad{background:var(--ink);padding:10px 12px max(14px,env(safe-area-inset-bottom));display:grid;grid-template-areas:"clap up hands" "left mid right" "stomp down spin";grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.game-piste .pad output{grid-area:mid;align-self:center;text-align:center;color:var(--cream);font:400 26px/1 var(--show)}
+.game-piste .pad button{height:clamp(58px,9.6vh,88px);border-radius:18px;font-size:30px;line-height:1.15;padding:0;background:var(--sun);box-shadow:0 5px 0 #b98500;transition:opacity .15s}
+.game-piste .pad small{display:block;font:700 13px/1.2 var(--body)}
+.game-piste .pad .hit,.game-piste .pad.off .hit{background:#fff!important;opacity:1!important;transform:translateY(4px)}
+.game-piste .pad button:nth-of-type(n+5){background:#ff8fa8;box-shadow:0 5px 0 #b8475f}
+.game-piste .pad.off button{opacity:.35}
+/* Danseur : chaque pose ne change que des angles */
+.game-piste .dancer{--x:0px;--y:0px;--r:0deg;--al:18deg;--fl:-55deg;--ar:-18deg;--fr:55deg;--ll:6deg;--kl:-4deg;--lr:-6deg;--kr:4deg}
+.game-piste .dancer g{transition:transform .13s cubic-bezier(.3,1.5,.6,1)}
+.game-piste .dancer .body{transform:translate(var(--x),var(--y)) rotate(var(--r));transform-origin:150px 225px}
+.game-piste .dancer .al{transform:rotate(var(--al));transform-origin:122px 152px}
+.game-piste .dancer .fl{transform:rotate(var(--fl));transform-origin:122px 197px}
+.game-piste .dancer .ar{transform:rotate(var(--ar));transform-origin:178px 152px}
+.game-piste .dancer .fr{transform:rotate(var(--fr));transform-origin:178px 197px}
+.game-piste .dancer .ll{transform:rotate(var(--ll));transform-origin:138px 225px}
+.game-piste .dancer .kl{transform:rotate(var(--kl));transform-origin:138px 273px}
+.game-piste .dancer .lr{transform:rotate(var(--lr));transform-origin:162px 225px}
+.game-piste .dancer .kr{transform:rotate(var(--kr));transform-origin:162px 273px}
+.game-piste .dancer.up{--y:-62px;--al:95deg;--fl:20deg;--ar:-95deg;--fr:-20deg;--ll:48deg;--kl:-85deg;--lr:-48deg;--kr:85deg}
+.game-piste .dancer.down{--y:36px;--al:62deg;--fl:-62deg;--ar:-62deg;--fr:62deg;--ll:75deg;--kl:-75deg;--lr:-75deg;--kr:75deg}
+.game-piste .dancer.left{--x:-58px;--r:-9deg;--al:112deg;--fl:0deg;--ar:-30deg;--fr:95deg;--ll:26deg;--lr:4deg}
+.game-piste .dancer.right{--x:58px;--r:9deg;--ar:-112deg;--fr:0deg;--al:30deg;--fl:-95deg;--lr:-26deg;--ll:-4deg}
+.game-piste .dancer.clap{--y:-4px;--al:25deg;--fl:-125deg;--ar:-25deg;--fr:125deg}
+.game-piste .dancer.stomp{--r:-5deg;--al:55deg;--fl:-20deg;--ar:-40deg;--fr:80deg;--lr:-72deg;--kr:80deg}
+.game-piste .dancer.hands{--y:-6px;--al:158deg;--fl:12deg;--ar:-158deg;--fr:-12deg;--ll:14deg;--lr:-14deg}
+.game-piste .dancer.miss{--y:30px;--r:14deg;--al:4deg;--fl:0deg;--ar:-4deg;--fr:0deg;--ll:60deg;--kl:-70deg;--lr:-60deg;--kr:40deg}
+.game-piste .dancer .turn{transform-origin:150px 200px}
+.game-piste .dancer.spin{--al:85deg;--fl:0deg;--ar:-85deg;--fr:0deg}
+.game-piste .dancer.spin .turn{animation:spin .34s linear}
+@keyframes spin{25%{transform:scaleX(0)}50%{transform:scaleX(-1)}75%{transform:scaleX(0)}}
+.game-piste .dancer .sad,.game-piste .dancer.miss .smile{display:none}
+.game-piste .dancer.miss .sad{display:inline}
+.game-piste .floor polygon{transition:fill .15s}
+@media(prefers-reduced-motion:reduce){.game-piste .dancer g{transition:none}.game-piste .dancer.spin .turn{animation:none}}
+.game-piste .time.late i{background:#ff3b4e}
+@media(max-height:600px){.game-piste .pad button{height:54px;font-size:24px}.game-piste .pad{gap:8px}}
+@media(orientation:landscape) and (max-height:500px){
+  .game-piste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:10px minmax(0,1fr)}
+  .game-piste .stage{grid-row:1/3;min-height:0}
+  .game-piste .pad{align-content:center;padding-bottom:10px}
+}
+@media(orientation:portrait) and (max-height:600px){
+  .game-piste .stage{min-height:150px}
+  .game-piste .say{font-size:21px}
+  .game-piste .say small{font-size:15px}
+  .game-piste .flash{width:116px;font-size:52px;top:62%}
+}
+.game-piste .setup{grid-area:1/1/-1/-1;flex:1;overflow:auto;background:var(--cream);padding:22px 16px 28px;display:grid;gap:14px;align-content:start}
+.game-piste .setup h2{font-size:28px}

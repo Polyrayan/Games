@@ -1,0 +1,59 @@
+.game-mamie{--mur:#27306b;--texte:#fff;background:var(--mur);color:var(--texte);align-items:center;gap:8px;padding:12px 16px max(14px,env(safe-area-inset-bottom));text-align:center;overflow:auto;transition:background-color .15s}
+.game-mamie[data-mood="debout"]{--mur:#d3262f}
+.game-mamie>*{flex:none}
+.game-mamie header{width:100%}
+.game-mamie .manche{display:inline-block;background:var(--ink);color:var(--cream);border-radius:999px;padding:3px 14px;font-size:15px;font-weight:700}
+.game-mamie h2{font-size:clamp(28px,8.6vw,42px);margin-top:6px;overflow-wrap:anywhere}
+.game-mamie .detail{font-weight:700;font-size:17px;line-height:1.3;min-height:2.6em}
+/* La chambre */
+.game-mamie .chambre{width:min(100%,46vh,440px);height:auto;margin-block:auto 0;overflow:visible}
+.game-mamie .fenetre rect{fill:#0d1238;stroke:#8d6a4c;stroke-width:6}
+.game-mamie .fenetre circle{fill:#ffe9a3}
+.game-mamie .fenetre path{stroke:#8d6a4c;stroke-width:4}
+.game-mamie .tete-lit{fill:#8a4b2d}
+.game-mamie .lampe path{fill:#6f77ad}
+.game-mamie .lampe .pied{fill:none;stroke:#c98f2b;stroke-width:6;stroke-linecap:round}
+.game-mamie .halo{fill:none}
+.game-mamie[data-mood="debout"] .lampe path:not(.pied){fill:#ffe066}
+.game-mamie[data-mood="debout"] .halo{fill:#ffe06655}
+.game-mamie .oreiller{fill:#fff}
+.game-mamie .cheveux{fill:#d9d6e6}
+.game-mamie .bigoudis{fill:#ff7fa5}
+.game-mamie .visage{fill:#ffd2b0}
+.game-mamie .joue{fill:#ff9d92;opacity:.7}
+.game-mamie .trait{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;display:none}
+.game-mamie .oeil{fill:#fff}
+.game-mamie .pupille{fill:var(--ink)}
+.game-mamie .bouche{fill:#8d2436}
+.game-mamie[data-mood="dort"] .dort,.game-mamie[data-mood="bouge"] .bouge,.game-mamie[data-mood="debout"] .debout{display:inline}
+.game-mamie .couette{fill:#1fa39a}
+.game-mamie .fleurs{fill:#ffc92e}
+.game-mamie .ronfle{fill:#fff;font-family:var(--show);display:none}
+.game-mamie[data-mood="dort"] .ronfle{display:inline}
+.game-mamie .mamie{transition:transform .2s cubic-bezier(.2,1.8,.4,1)}
+.game-mamie[data-mood="dort"] .mamie{animation:mamie-souffle 3s ease-in-out infinite}
+.game-mamie[data-mood="bouge"] .mamie{transform:translateY(-8px)}
+.game-mamie[data-mood="debout"] .mamie{transform:translateY(-34px)}
+.game-mamie[data-mood="debout"] .chambre{animation:mamie-tremble .12s linear 8}
+/* La jauge de bruit */
+.game-mamie .jauge{position:relative;width:min(100%,460px);height:30px;border-radius:999px;background:#0d1238;border:3px solid #fff;margin-top:12px}
+.game-mamie .niveau{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--sun)}
+.game-mamie .niveau.monte{transition:width 1.6s cubic-bezier(.3,.1,.3,1)}
+.game-mamie .barre{position:absolute;inset:-9px auto -9px;width:6px;margin-left:-3px;border-radius:3px;background:#ff6b7d;outline:2px solid #fff}
+.game-mamie .reveil{position:absolute;top:-13px;margin-left:-20px;width:40px;font-size:34px;line-height:46px;font-style:normal}
+.game-mamie .legende{font-weight:700;margin-top:6px;min-height:1.45em}
+.game-mamie:is([data-phase="mic"],[data-phase="over"]) :is(.jauge,.legende){display:none}
+/* Les scores */
+.game-mamie .scores{list-style:none;margin:0;padding:0;width:min(100%,460px);display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.game-mamie .scores li{display:flex;gap:8px;background:#0d1238;border:2px solid transparent;border-radius:999px;padding:3px 12px;font-size:16px;font-weight:700}
+.game-mamie .scores .moi{border-color:#fff}
+.game-mamie .scores .actif{background:var(--sun);color:var(--ink)}
+/* Le bouton */
+.game-mamie footer{width:min(100%,460px);min-height:92px;margin-block:auto 0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.game-mamie .tenir{width:100%;min-height:88px;border-radius:22px;background:var(--sun);color:var(--ink);font:400 clamp(21px,6.4vw,28px)/1.15 var(--show);box-shadow:0 6px 0 var(--ink);touch-action:none;-webkit-touch-callout:none;padding:8px 14px}
+.game-mamie .tenir.ecoute{background:#ff6b7d;transform:translateY(5px);box-shadow:none}
+.game-mamie .tenir:disabled{opacity:.5}
+@keyframes mamie-souffle{50%{transform:translateY(4px)}}
+@keyframes mamie-tremble{25%{translate:-7px}75%{translate:7px}}
+@media(prefers-reduced-motion:reduce){.game-mamie .chambre,.game-mamie .chambre *{animation:none!important}}
+@media(max-height:680px){.game-mamie{gap:4px}.game-mamie .chambre{width:min(100%,36vh)}.game-mamie footer{min-height:72px}.game-mamie .tenir{min-height:68px}}

@@ -1,0 +1,15 @@
+.game-patate{background:var(--teal);color:#fff;align-items:center;justify-content:center;gap:10px;padding:14px 16px max(14px,env(safe-area-inset-bottom));text-align:center;overflow:auto}
+.game-patate>*{flex:none}
+.game-patate h2{font-size:clamp(30px,9vw,42px);overflow-wrap:anywhere}
+.game-patate p{font-weight:700;font-size:18px}
+.game-patate .potato{background:none;font-size:clamp(80px,17vh,150px);line-height:1.15;padding:0 20px;opacity:1;color:inherit}
+.game-patate .picks{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.game-patate .picks button{min-height:52px;font-size:18px;padding:0 8px;overflow-wrap:anywhere}
+.game-patate .picks button:disabled{opacity:.4}
+.game-patate.mine{background:var(--wall2)}
+.game-patate.mine .potato{animation:potato .42s linear infinite}
+.game-patate.boom{background:var(--ink)}
+.game-patate.boom .potato{font-size:clamp(120px,28vh,220px)}
+@keyframes potato{25%{rotate:-7deg}75%{rotate:7deg}}
+@media(prefers-reduced-motion:reduce){.game-patate.mine .potato{animation:none}}
+@media(orientation:landscape) and (max-height:500px){.game-patate .potato{font-size:64px}.game-patate .picks{grid-template-columns:repeat(4,minmax(0,1fr))}}

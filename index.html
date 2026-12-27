@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎉%3C/text%3E%3C/svg%3E">
+<title>La Bande</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="core/style.css">
+</head>
+<body>
+<main id="home">
+  <header class="hero"><div id="logos" aria-hidden="true"></div><h1>La Bande</h1><p>Une équipe, plein de mini-jeux</p></header>
+  <section class="sheet">
+    <label for="me">Ton prénom</label>
+    <input id="me" maxlength="12" autocomplete="given-name" enterkeyhint="done">
+    <p class="error" id="homeError" role="alert" hidden></p>
+    <button class="big" id="resume" hidden></button>
+    <button class="big" id="create">Créer une équipe</button>
+    <div class="joinRow">
+      <input id="code" maxlength="4" placeholder="CODE" aria-label="Code de l’équipe" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="big" id="join">Rejoindre</button>
+    </div>
+    <button class="add" id="solo">🕺 Jouer sur un seul téléphone</button>
+  </section>
+</main>
+
+<main id="lobby" hidden>
+  <section class="sheet">
+    <h2>La Bande</h2>
+    <p id="lobbyState" aria-live="polite"></p>
+    <details id="invite" hidden>
+      <summary>Inviter quelqu’un : code <span id="smallCode"></span></summary>
+      <div id="qr" role="img" aria-label="QR code pour rejoindre l’équipe"></div>
+      <p>Scannez avec l’appareil photo, ou entrez le code<strong id="bigCode"></strong></p>
+    </details>
+    <div id="games"></div>
+    <ul id="people"></ul>
+    <p class="hint">Montez tous le son. Sur iPhone, coupez aussi le mode silencieux.</p>
+  </section>
+  <div class="cta"><button class="add" id="leave">Quitter l’équipe</button></div>
+</main>
+
+<main id="game" hidden>
+  <div class="top">
+    <div class="chips" id="chips"></div>
+    <button id="music" aria-label="Musique" aria-pressed="true">♪ oui</button>
+    <button id="quit">Quitter</button>
+  </div>
+  <div id="arena">
+    <div id="table"></div>
+    <div class="veil" id="veil" hidden></div>
+  </div>
+</main>
+
+<script defer src="lib/peerjs.min.js"></script>
+<script defer src="lib/qrcode.js"></script>
+<script type="module" src="core/app.js"></script>
+</body>
+</html>

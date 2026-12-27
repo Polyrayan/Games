@@ -1,0 +1,90 @@
+.game-merguez{--haut:#58c4e8;--bas:#ffe2a0;--loin:#7fc07a;--pres:#4d9a55;--texte:#2a0d14;position:relative;overflow:hidden;align-items:center;color:var(--texte);background:linear-gradient(var(--haut),var(--bas) 52%,#3a2320 52%);text-align:center;isolation:isolate}
+.game-merguez[data-level="2"]{--haut:#f08a4b;--bas:#ffd18a;--loin:#c98a5a;--pres:#8f5a3c}
+.game-merguez[data-level="3"]{--haut:#8b3f86;--bas:#ff9a6b;--loin:#8a4a72;--pres:#54305a;--texte:#fff}
+.game-merguez[data-level="4"]{--haut:#0b1030;--bas:#2b2f66;--loin:#1d2350;--pres:#11163a;--texte:#fff}
+.game-merguez>*{flex:none}
+/* Décor */
+.game-merguez .ciel{position:absolute;inset:0 0 48%;z-index:-1;overflow:hidden}
+.game-merguez .ciel svg{position:absolute;left:0;bottom:-1px;width:100%;height:34%}
+.game-merguez .ciel .guirlande{top:0;height:58px;display:none}
+.game-merguez .loin{fill:var(--loin)}
+.game-merguez .pres{fill:var(--pres)}
+.game-merguez .guirlande path{fill:none;stroke:#ffd76a;stroke-width:7;stroke-linecap:round;stroke-dasharray:.1 26;vector-effect:non-scaling-stroke}
+.game-merguez[data-level="4"] .guirlande{display:block}
+.game-merguez .astre{position:absolute;right:7%;top:38%;width:64px;aspect-ratio:1;border-radius:50%;background:#fff2a8;box-shadow:0 0 0 14px #fff2a838,0 0 0 30px #fff2a822}
+.game-merguez[data-level="2"] .astre{top:56%;background:#ffe08a}
+.game-merguez[data-level="3"] .astre{top:68%;background:#ff7a59}
+.game-merguez[data-level="4"] .astre{top:34%;width:46px;background:#f4f0d8;box-shadow:0 0 26px #f4f0d877}
+/* Textes */
+.game-merguez header{padding:12px 16px 0;width:100%;position:relative;z-index:2}
+.game-merguez .manche{display:inline-block;background:var(--ink);color:var(--cream);border-radius:999px;padding:3px 14px;font-size:15px;font-weight:700}
+.game-merguez h2{font-size:clamp(30px,9vw,42px);margin-top:6px;overflow-wrap:anywhere}
+.game-merguez .detail{font-weight:700;font-size:18px;line-height:1.3;min-height:1.3em}
+.game-merguez .chrono{position:relative;z-index:2;font:400 clamp(64px,14vh,120px)/1.1 var(--show);min-height:1.1em;font-variant-numeric:tabular-nums}
+/* Les merguez */
+.game-merguez .saucisse{display:block;width:100%;height:auto;overflow:visible}
+.game-merguez .peau{stroke:var(--skin)}
+.game-merguez .line{fill:none;stroke:#2a0d14;stroke-width:4;stroke-linecap:round}
+.game-merguez .mienne{width:min(58vw,30vh,260px);margin-top:auto;position:relative;z-index:1}
+.game-merguez .mienne:empty{display:none}
+.game-merguez .retiree{animation:merguez-saute .5s cubic-bezier(.2,1.6,.4,1) forwards}
+.game-merguez .feu::before{content:'🔥🔥🔥';position:absolute;inset:auto 0 60%;font-size:clamp(34px,11vw,52px);line-height:1}
+.game-merguez .grille{position:relative;z-index:2;list-style:none;width:100%;margin:6px 0 0;padding:10px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 5px;align-content:center;min-height:19vh;border-block:6px solid #15100f;background:repeating-linear-gradient(90deg,#15100f 0 4px,transparent 4px 22px),radial-gradient(ellipse at 50% 60%,#ff7a1f,#b8290f 60%,#5a1710)}
+.game-merguez .grille li{position:relative}
+.game-merguez .grille .saucisse{width:min(100%,84px);margin:auto}
+.game-merguez .grille span{display:block;background:#15100f;color:#fff;border-radius:8px;padding:1px 2px;letter-spacing:-.3px;font-size:14px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game-merguez .grille em{position:absolute;inset:0 0 auto;margin:auto;width:32px;line-height:32px;border-radius:50%;background:#1f8a4c;color:#fff;font-style:normal;font-weight:800;animation:merguez-pop .3s}
+.game-merguez .sortie .saucisse{opacity:.25}
+.game-merguez .sortie span{background:#1f8a4c}
+/* Bouton et sales coups */
+.game-merguez footer{width:100%;padding:12px 16px max(14px,env(safe-area-inset-bottom));min-height:126px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:700;font-size:18px;position:relative;z-index:4}
+.game-merguez .pince{width:100%;min-height:96px;border-radius:26px;background:var(--sun);color:var(--ink);font:400 38px/1 var(--show);box-shadow:0 8px 0 #a8660a;touch-action:none}
+.game-merguez .pince:active{transform:translateY(6px);box-shadow:0 2px 0 #a8660a}
+.game-merguez .pince:disabled{opacity:.55}
+.game-merguez .coups{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.game-merguez .coups button{min-height:64px;border-radius:18px;background:var(--cream);font-size:36px;line-height:1}
+.game-merguez .coups button:disabled{opacity:.35}
+.game-merguez .coup{position:absolute;inset:0 0 126px;z-index:5;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f2542dd9;color:#fff;font:400 46px/1.1 var(--show);animation:merguez-pop .25s}
+.game-merguez .coup b{font-size:130px;font-weight:400;line-height:1.1}
+.game-merguez .coup small{font:700 18px/1.4 var(--body)}
+.game-merguez .coup.poule{background:#0e8f8ad9}
+.game-merguez .coup.fumee{background:#8c8683f5}
+/* Fumée : elle flotte sans rythme repérable */
+.game-merguez .fumee:not(.coup){position:absolute;inset:0 0 126px;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s}
+.game-merguez[data-blind=oui] .fumee:not(.coup){opacity:1}
+.game-merguez .fumee i{position:absolute;width:90%;aspect-ratio:1.3;border-radius:50%;background:radial-gradient(closest-side,#f3ede6,#e6ded6b0 55%,transparent);animation:merguez-fumee 7s ease-in-out infinite alternate}
+.game-merguez[data-level="4"] .fumee i{background:radial-gradient(closest-side,#070a20,#070a20c0 55%,transparent)}
+.game-merguez[data-level="3"] .fumee i{background:radial-gradient(closest-side,#6d5a78,#6d5a78c0 55%,transparent)}
+.game-merguez .fumee i:nth-child(1){left:-30%;top:18%}
+.game-merguez .fumee i:nth-child(2){left:35%;top:12%;animation-duration:9.3s;animation-delay:-3s}
+.game-merguez .fumee i:nth-child(3){left:0;top:34%;animation-duration:11.7s;animation-delay:-5s}
+.game-merguez .fumee i:nth-child(4){left:45%;top:36%;animation-duration:8.1s;animation-delay:-1s}
+.game-merguez .fumee i:nth-child(5){left:12%;top:20%;animation-duration:13.3s;animation-delay:-7s}
+/* Coup de vent */
+.game-merguez[data-vent=oui] .chrono{color:#ffe14d;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;font-size:clamp(64px,14vh,120px)}
+.game-merguez[data-vent=oui] .grille{background:repeating-linear-gradient(90deg,#15100f 0 4px,transparent 4px 22px),radial-gradient(ellipse at 50% 60%,#ffe14d,#ff7a1f 55%,#d93f1f)}
+.game-merguez[data-vent=oui] .saucisse{animation:merguez-vent .22s linear infinite alternate}
+.game-merguez[data-vent=oui] .fumee i{animation-name:merguez-souffle;animation-duration:.8s}
+/* Tableau des résultats */
+.game-merguez .table{display:none;list-style:none;margin:10px 0 0;padding:0 12px 12px;width:100%;gap:5px;flex:1 1 0;min-height:0;overflow:auto;grid-auto-rows:minmax(38px,56px);align-content:start;z-index:2}
+.game-merguez[data-phase=reveal] .table{display:grid}
+.game-merguez[data-phase=reveal] :is(.chrono,.mienne,.grille,footer),.game-merguez[data-phase=over] :is(.mienne,.grille,footer){display:none}
+.game-merguez .table li{display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:14px;background:var(--cream);color:var(--ink);text-align:start;font-weight:700;animation:merguez-pop .3s}
+.game-merguez .table .cachee{background:#15100f8c;color:#fff;justify-content:center;animation:none}
+.game-merguez .table i{width:54px;flex:none;font-style:normal;text-align:center;font-size:24px}
+.game-merguez .table span{flex:1;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game-merguez .table small{display:block;font-size:14px;font-weight:500}
+.game-merguez .table b{font:400 22px/1 var(--show)}
+.game-merguez .table .reine{background:var(--sun)}
+.game-merguez .table .brulee{background:#3b2a28;color:#ffb9a6}
+.game-merguez .table .moi{outline:3px solid var(--wall);outline-offset:-3px}
+@keyframes merguez-saute{to{transform:translateY(-26%) rotate(-8deg) scale(1.08)}}
+@keyframes merguez-vent{from{rotate:-4deg}to{rotate:5deg}}
+@keyframes merguez-souffle{from{transform:translateX(-45%)}to{transform:translateX(55%)}}
+@keyframes merguez-pop{from{transform:scale(.6);opacity:0}}
+@keyframes merguez-fumee{to{transform:translate(22%,-14%) scale(1.25)}}
+@media(max-height:680px){.game-merguez .chrono{font-size:58px}.game-merguez .mienne{width:34vw}.game-merguez .grille .saucisse{width:56px}.game-merguez footer{min-height:112px;padding-top:8px}.game-merguez .pince{min-height:84px}}
+/* Très petit écran : sur le gril, seuls les prénoms restent */
+@media(max-height:600px) and (orientation:portrait){.game-merguez .grille .saucisse{display:none}.game-merguez .grille{min-height:0}.game-merguez .grille em{inset:-6px -2px auto auto;width:20px;line-height:20px;font-size:13px}.game-merguez .mienne{width:28vw}.game-merguez h2{font-size:28px;margin-top:2px}.game-merguez header{padding-top:6px}.game-merguez .table{grid-auto-rows:minmax(34px,56px);gap:3px}}
+@media(prefers-reduced-motion:reduce){.game-merguez *,.game-merguez ::before{animation-duration:.01s!important;animation-iteration-count:1!important}}
+@media(orientation:landscape) and (max-height:500px){.game-merguez header{padding-top:4px}.game-merguez .mienne{display:none}.game-merguez .chrono{font-size:34px}.game-merguez .grille{grid-template-columns:repeat(11,minmax(0,1fr))!important;min-height:0;padding:4px 8px}.game-merguez .table{grid-template-columns:1fr 1fr}.game-merguez footer{min-height:84px;margin-top:auto}.game-merguez .pince{min-height:64px}}
