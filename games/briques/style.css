@@ -1,0 +1,70 @@
+.game-briques{--brique:#d9552f;position:relative;overflow:hidden;align-items:center;text-align:center;background:linear-gradient(#8fd3ea,#dff1ec 62%,#e0b777 62%);color:var(--ink)}
+.game-briques header{flex:none;width:100%;padding:8px 14px 0}
+.game-briques .manche{display:inline-block;background:var(--ink);color:var(--cream);border-radius:999px;padding:2px 14px;font-size:15px;font-weight:700}
+.game-briques h2{font-size:clamp(26px,8vw,38px);margin-top:4px;overflow-wrap:anywhere}
+.game-briques .detail{font-weight:700;line-height:1.3;min-height:1.3em}
+.game-briques .chrono{flex:none;position:relative;width:calc(100% - 28px);height:24px;margin-top:6px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.game-briques .chrono i{position:absolute;inset:0;background:var(--sun);transform-origin:left}
+.game-briques .chrono b{position:relative;display:block;line-height:18px;font-size:15px;font-variant-numeric:tabular-nums}
+.game-briques .presse i{background:#ff7a59}
+.game-briques .scene{flex:1;min-height:0;width:100%;padding:6px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.game-briques footer{flex:none;width:100%;min-height:52px;padding:4px 14px max(10px,env(safe-area-inset-bottom));display:grid;align-items:center;font-weight:700}
+.game-briques footer .big{width:100%;font-size:22px;padding:8px}
+/* Le porteur */
+.game-briques .porteur{display:block;width:100%;height:100%}
+.game-briques .porteur text{font-family:var(--show)}
+.game-briques .heros{position:relative;flex:0 1 220px;min-height:64px;width:min(80vw,300px)}
+.game-briques .yeux{animation:briques-yeux 3s steps(1) infinite}
+.game-briques .secoue .sac{animation:briques-secoue .3s}
+.game-briques .secoue2 .sac{animation:briques-secoue2 .3s}
+.game-briques .sac{transform-box:fill-box;transform-origin:bottom}
+.game-briques .regles{margin:0;padding:12px 14px 12px 34px;background:var(--cream);border:3px solid var(--ink);border-radius:18px;text-align:start;font-weight:700;display:grid;gap:4px}
+/* Remplir son sac */
+.game-briques .remplir{flex:0 1 230px;min-height:80px;width:min(84vw,320px);background:none;padding:0;touch-action:manipulation}
+.game-briques .remplir:active:enabled .sac{transform:scale(1.06,.94)}
+.game-briques .pile{flex:none;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;width:min(70vw,250px);min-height:43px;align-content:start}
+.game-briques .pile i{height:20px;background:var(--brique);border:2px solid var(--ink);border-radius:3px}
+.game-briques .compte{flex:none;display:flex;align-items:center;gap:16px}
+.game-briques .compte button{width:64px;height:64px;border-radius:18px;background:var(--ink);color:var(--cream);font:400 38px/1 var(--show)}
+.game-briques .compte b{min-width:3.6em;font:400 34px/1 var(--show);font-variant-numeric:tabular-nums}
+.game-briques button:disabled{opacity:.45}
+/* Tapis de paris */
+.game-briques[data-phase=bet] .heros{flex:1 1 60px;max-height:190px}
+.game-briques .parieurs{position:absolute;right:-20px;bottom:0;background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:14px;font-weight:700}
+.game-briques .tapis{flex:none;width:100%;display:grid;grid-template-columns:repeat(var(--col),1fr) 1.3fr;gap:4px;padding:6px;border-radius:16px;background:#14613f;border:3px solid var(--ink)}
+.game-briques .tapis.exacts{grid-template-columns:repeat(var(--col),1fr)}
+.game-briques .tapis button{min-height:clamp(36px,6.2vh,52px);border-radius:9px;background:var(--cream);font-weight:800;font-size:18px;line-height:1.05;padding:0 4px}
+.game-briques .tapis small{margin-left:5px;font-size:13px;font-weight:700;color:#8a2a12}
+.game-briques .tapis .duo{background:#f7d9a0;font-size:16px}
+.game-briques .tapis .third{background:#bfe3df}
+.game-briques .tapis .third small{display:block;margin:2px 0 0}
+.game-briques .tapis .parity{order:1;grid-column:span 2;background:#ffd9cc}
+.game-briques .tapis .parity+.parity{grid-column:3/-1}
+.game-briques .tapis[style*="--col: 2"] .parity{grid-column:1}
+.game-briques .tapis[style*="--col: 2"] .parity+.parity{grid-column:2/-1}
+.game-briques .tapis button[aria-pressed=true]{background:var(--sun);opacity:1;outline:4px solid #fff;outline-offset:-2px}
+/* La rue */
+.game-briques[data-phase=reveal] .heros{flex:0 1 150px}
+.game-briques .compteur{position:absolute;right:-6px;top:0;font:400 64px/1 var(--show);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+.game-briques .rue{flex:none;list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(var(--maisons),minmax(0,1fr));gap:4px;align-items:end}
+.game-briques .rue li{display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:700;line-height:1.2}
+.game-briques .rue em{font-style:normal;min-width:30px;min-height:20px;line-height:20px;padding:0 5px;border-radius:7px;background:var(--cream)}
+.game-briques .rue em:empty{background:none}
+.game-briques .perdu em{opacity:.5;text-decoration:line-through}
+.game-briques .gagne em{background:var(--sun);font-size:16px;font-weight:800;animation:briques-pop .4s}
+.game-briques .toit{width:56px;height:16px;margin-top:3px;background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.game-briques .mur{width:48px;min-height:4px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;background:#0002}
+.game-briques .mur i{width:25%;height:min(11px,calc(10vh / var(--rangs)));background:var(--brique);box-shadow:inset 0 0 0 .5px #5a1710}
+.game-briques .mur .neuve{background:var(--sun);animation:briques-pop .5s}
+.game-briques .rue span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game-briques .rue .moi span{background:var(--ink);color:var(--cream);border-radius:6px;padding:0 4px}
+.game-briques .rue small{font-size:13px}
+.game-briques .pile .neuve{animation:briques-tombe .3s}
+@keyframes briques-yeux{0%,40%,100%{transform:none}45%{transform:translateX(-3px)}70%{transform:translateX(3px)}}
+@keyframes briques-secoue{50%{transform:rotate(-7deg) scale(1.05,.92)}}
+@keyframes briques-secoue2{50%{transform:rotate(7deg) scale(1.05,.92)}}
+@keyframes briques-tombe{from{transform:translateY(-70px) rotate(-30deg);opacity:0}}
+@keyframes briques-pop{from{transform:scale(.4);opacity:0}}
+@media(max-height:620px){.game-briques h2{font-size:24px;margin-top:0}.game-briques .manche{font-size:13px;padding:0 10px}.game-briques header{padding-top:4px}.game-briques .detail{font-size:15px}.game-briques .scene{gap:4px;padding-block:3px}.game-briques .compte button{height:50px}.game-briques .tapis button{min-height:34px}.game-briques .regles{font-size:15px}.game-briques .compteur{font-size:48px}}
+@media(orientation:landscape) and (max-height:500px){.game-briques .scene{overflow:auto;justify-content:flex-start}.game-briques .heros{flex:none;height:64px}.game-briques .rue{--maisons:12!important}}
+@media(prefers-reduced-motion:reduce){.game-briques *{animation-duration:.01s!important;animation-iteration-count:1!important}}
