@@ -1,0 +1,195 @@
+@import 'tv.css';
+/* Une journée de classe : la copie (écrire), la table (litige), le tableau noir (révélation). */
+.game-cancre,.game-cancre-bulletin,#game:has(.game-cancre){--encre:#1b2145;--bic:#1f43c4;--rouge:#d3202f;--vert:#1c8a53;--papier:#fdfdff;--jaune:#ffd23f;--craie:#f4f5ee;--plume:'Playwrite FR Moderne','Segoe Script','Bradley Hand',cursive}
+.game-cancre{position:relative;overflow:hidden;color:var(--encre);background-color:var(--papier);
+  background-image:linear-gradient(90deg,transparent 39px,#ee6a7e 39px 41px,transparent 41px),linear-gradient(#a9a6dd 1px,transparent 1px),linear-gradient(#dfe3f7 1px,transparent 1px),linear-gradient(90deg,#d5d6f2 1px,transparent 1px);
+  background-size:100% 100%,100% 32px,100% 8px,32px 100%;background-position:0 0,0 0,0 0,8px 0}
+.game-cancre[data-phase=judge]{background:repeating-linear-gradient(91deg,#0000 0 46px,#9b5a2514 46px 49px,#0000 49px 78px,#fff2 78px 80px),repeating-linear-gradient(#0000 0 157px,#8a4b1c80 157px 160px),#e9ad68}
+.game-cancre[data-phase=reveal],.game-cancre[data-phase=over]{color:var(--craie);background:radial-gradient(60% 26% at 24% 30%,#ffffff12,#0000),radial-gradient(70% 22% at 74% 66%,#ffffff0f,#0000),#22403a;box-shadow:inset 0 0 0 7px #b9783f,inset 0 0 0 9px #0003}
+/* Barre du haut */
+#game:has(.game-cancre) .top{background:var(--encre);align-items:center;flex-wrap:nowrap;padding:8px 12px}
+#game:has(.game-cancre) .top button{background:#ffffff1f;color:#fff}
+#game:has(.game-cancre) .chips{order:0;flex:1;align-items:center;gap:2px 14px;font-size:16px;font-weight:700}
+#game:has(.game-cancre) .parcours{display:flex;align-items:flex-end;gap:3px;height:18px}
+#game:has(.game-cancre) .parcours i{width:7px;height:9px;border-radius:2px;background:#ffffff38}
+#game:has(.game-cancre) .parcours .palier{height:16px}
+#game:has(.game-cancre) .parcours .fait{background:#ffd23f}
+/* En-tête */
+.game-cancre header{flex:none;padding:14px 16px 0 54px}
+.game-cancre h2{font:800 clamp(25px,7.4vw,34px)/1.12 var(--body);letter-spacing:-.02em;overflow-wrap:anywhere}
+.game-cancre .detail{margin-top:5px;font-weight:500;font-size:17px;line-height:1.35}
+.game-cancre h2.ecrit{font:400 clamp(27px,8.4vw,36px)/1.5 var(--plume);letter-spacing:0}
+.game-cancre h2.long{font-size:23px}
+.game-cancre h2.tres-long{font-size:18px}
+.game-cancre[data-phase=judge] header,.game-cancre[data-phase=reveal] header{padding-left:20px;padding-right:20px}
+.game-cancre .scene{flex:1;min-height:0;padding:14px 16px;display:flex;flex-direction:column;gap:16px;overflow:auto;scrollbar-width:none;mask-image:linear-gradient(#000 calc(100% - 14px),#0000)}
+.game-cancre .scene>*{flex:none}
+.game-cancre footer{flex:none;padding:6px 16px max(14px,env(safe-area-inset-bottom))}
+.game-cancre footer:empty{padding-top:0}
+.game-cancre .big{width:100%;min-height:58px;padding:8px 12px;border-radius:14px;background:var(--bic);color:#fff;font:800 20px/1.2 var(--body);box-shadow:0 5px 0 #14298a;transition:transform .1s,box-shadow .1s}
+.game-cancre .big:active:enabled{transform:translateY(4px);box-shadow:0 1px 0 #14298a}
+.game-cancre .big:disabled{opacity:1;background:#c9cde2;color:#4b5175;box-shadow:none}
+.game-cancre button:focus-visible{outline:4px solid var(--jaune);outline-offset:2px}
+/* Le crayon qui s'use */
+.game-cancre .chrono{flex:none;display:flex;align-items:center;gap:10px;padding:14px 16px 0}
+.game-cancre .chrono span{flex:1;height:18px;overflow:hidden}
+.game-cancre .chrono i{display:block;height:100%;background:linear-gradient(#ffe07a 0 33%,#ffc21f 33% 66%,#e39a00 66%);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%);position:relative;transition:transform .1s linear}
+.game-cancre .chrono i::before{content:'';position:absolute;inset:0 0 0 auto;width:27px;background:linear-gradient(90deg,#f3d3a4 66%,var(--encre) 66%)}
+.game-cancre .chrono b{min-width:1.7em;text-align:end;font:800 24px/1 var(--body);font-variant-numeric:tabular-nums}
+.game-cancre .presse b{color:var(--rouge);animation:cancre-presse 1s infinite}
+/* Les têtes */
+.game-cancre .tete,.game-cancre-bulletin .tete{display:block;flex:none}
+:is(.game-cancre,.game-cancre-bulletin) .tete svg{display:block;width:100%;height:auto;overflow:visible}
+:is(.game-cancre,.game-cancre-bulletin) .tete .oreilles{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+:is(.game-cancre,.game-cancre-bulletin) .tete.ane .oreilles{transform:none}
+:is(.game-cancre,.game-cancre-bulletin) :is(.tete .moue,.tete.ane .sourire){display:none}
+:is(.game-cancre,.game-cancre-bulletin) .tete.ane .moue{display:inline}
+.game-cancre .classe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--col),minmax(0,64px));gap:8px 4px;justify-content:center}
+.game-cancre .classe li{display:grid;justify-items:center;opacity:.42;filter:grayscale(1);transition:opacity .25s,filter .25s}
+.game-cancre .classe .tete{width:42px}
+.game-cancre .classe .fait{opacity:1;filter:none}
+.game-cancre .classe .fait .tete{animation:cancre-saute .45s}
+.game-cancre .nom{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:700;line-height:1.35}
+.game-cancre .presence{margin-top:auto;text-align:center}
+.game-cancre .presence p{margin-top:6px;font-size:15px;font-weight:700}
+.game-cancre[data-phase=write] .presence{padding:12px 8px;border-radius:16px;background:#fdfdffd9}
+/* Accueil */
+.game-cancre:is([data-phase=ready],[data-phase=reveal]) header{padding-top:18px}
+.game-cancre[data-phase=ready] h2{font-size:clamp(40px,13vw,58px);line-height:1.45;color:var(--bic)}
+.game-cancre[data-phase=ready] .detail{font-size:19px;font-weight:700}
+.game-cancre .heros{position:relative;margin:auto 0;padding-top:clamp(96px,23vh,168px)}
+.game-cancre .cancre,.game-cancre .mains{position:absolute;left:50%;width:clamp(150px,36vh,260px);translate:-50% 0}
+.game-cancre .cancre{bottom:calc(100% - clamp(96px,23vh,168px) - 8px);animation:cancre-surgit .7s cubic-bezier(.2,1.5,.4,1) backwards}
+.game-cancre .mains{top:clamp(96px,23vh,168px);margin-top:-13px;z-index:1}
+.game-cancre .pupilles{animation:cancre-louche 3.4s infinite}
+.game-cancre .oreille{transform-box:fill-box}
+.game-cancre .gauche{transform-origin:100% 100%;animation:cancre-oreille 3.4s 1s infinite}
+.game-cancre .droite{transform-origin:0 100%}
+.game-cancre .regles{position:relative;list-style:none;margin:0;padding:26px 14px 14px;display:grid;gap:12px;background:#fff;border:3px solid var(--encre);border-radius:6px;box-shadow:6px 6px 0 #1b214522}
+.game-cancre .regles li{display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:center;line-height:1.25}
+.game-cancre .regles i{display:grid;place-items:center;height:44px;border-radius:12px;background:#e3e6f5;font:800 24px/1 var(--body)}
+.game-cancre .regles b{display:block;font-size:18px;font-weight:800}
+.game-cancre .regles .bien i{background:var(--vert);color:#fff}
+.game-cancre .regles .mal i{background:var(--rouge);color:#fff}
+/* La copie */
+.game-cancre form{position:relative;display:grid;gap:18px;padding-left:38px}
+.game-cancre input{width:100%;height:76px;padding:0 4px;border:0;border-bottom:3px solid var(--bic);border-radius:0;background:#fdfdffd9;color:var(--bic);font:400 28px/1.6 var(--plume);caret-color:var(--rouge);outline-offset:4px}
+.game-cancre input:focus-visible{outline:0;background:#fffbe0}
+.game-cancre input::placeholder{color:#6f7bab;opacity:1}
+.game-cancre input.long{font-size:21px}
+.game-cancre input.tres-long{font-size:16px}
+.game-cancre input:disabled{opacity:1;-webkit-text-fill-color:var(--bic)}
+.game-cancre .rendue input{border-bottom-color:var(--vert)}
+.game-cancre .rendue .big{background:none;color:var(--vert);border:3px solid var(--vert);rotate:-2deg;animation:cancre-tampon .3s}
+/* Les bouts de papier */
+.game-cancre .papier{position:relative;max-width:100%;padding:9px 20px 11px;background:var(--papier);color:var(--bic);font:400 21px/1.55 var(--plume);overflow-wrap:anywhere;filter:drop-shadow(0 3px 2px #6b3a1555);transition:transform .15s;clip-path:none}
+.game-cancre .papier{border-radius:2px 14px 3px 9px/9px 3px 12px 2px}
+.game-cancre .papier.long{font-size:18px}
+.game-cancre .papier.tres-long{font-size:15px}
+.game-cancre .reponses{margin:auto 0;display:flex;flex-wrap:wrap;gap:20px 24px;justify-content:center}
+.game-cancre .reponses .papier{min-height:52px;animation:cancre-pose .35s backwards}
+.game-cancre .papier:nth-child(3n+1){rotate:-2deg}
+.game-cancre .papier:nth-child(3n+2){rotate:1.6deg}
+.game-cancre .papier:nth-child(3n){rotate:-.6deg;animation-delay:.08s}
+.game-cancre .papier.moi{background:#fff3b8}
+.game-cancre .papier small{position:absolute;right:-6px;top:-10px;padding:1px 9px;border-radius:999px;background:var(--encre);color:#fff;font:700 13px/1.4 var(--body)}
+.game-cancre .papier::after{content:'';position:absolute;inset:-7px -9px;border:4px solid var(--rouge);border-radius:48% 52% 46% 54%/58% 44% 56% 42%;clip-path:inset(-9px 110% -9px -9px);transition:clip-path .3s;pointer-events:none}
+.game-cancre .papier[aria-pressed=true]{transform:scale(1.05)}
+.game-cancre .papier[aria-pressed=true]::after{clip-path:inset(-9px)}
+.game-cancre .duel{margin:auto 0;display:grid;justify-items:center;gap:10px}
+.game-cancre .duel .papier{padding:16px 26px;font-size:27px;animation:cancre-pose .4s backwards}
+.game-cancre .duel .papier.long{font-size:21px}
+.game-cancre .duel .papier.tres-long{font-size:17px}
+.game-cancre .duel span:not([class]){font:800 40px/1 var(--body);color:var(--rouge)}
+.game-cancre .votes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game-cancre .votes .big{background:var(--vert);box-shadow:0 5px 0 #0f5a34}
+.game-cancre .votes .big+.big{background:var(--rouge);box-shadow:0 5px 0 #8a101b}
+/* Le tableau noir : les voix, une par une */
+.game-cancre .tableau{list-style:none;margin:auto 0;padding:4px;display:grid;gap:12px}
+.game-cancre .tableau li{--part:0;position:relative;display:grid;grid-template-columns:54px 1fr;column-gap:10px;align-items:center;min-height:84px;padding:6px 12px 8px 4px;border-bottom:2px solid #f4f5ee40;transition:opacity .4s}
+.game-cancre .tableau li::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,#f4f5ee3d 0 3px,#0000 3px 8px);transform:scaleX(var(--part));transform-origin:0;transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
+.game-cancre .tableau li>*{position:relative}
+.game-cancre .tableau b{grid-row:span 2;text-align:center;font:800 46px/1 var(--body);font-variant-numeric:tabular-nums}
+.game-cancre .mot{font:400 21px/1.5 var(--plume);overflow-wrap:anywhere}
+.game-cancre .mot.long{font-size:18px}
+.game-cancre .mot.tres-long{font-size:15px}
+.game-cancre .votants{display:flex;flex-wrap:wrap;gap:2px 8px;min-height:30px}
+.game-cancre .votants>span{display:flex;align-items:center;gap:3px;animation:cancre-tombe .35s cubic-bezier(.3,1.5,.5,1)}
+.game-cancre .votants .tete{width:26px}
+.game-cancre .votants small{font-size:14px;font-weight:700}
+.game-cancre .serre{gap:4px}
+.game-cancre .serre li{grid-template-columns:40px 1fr;min-height:60px;padding-block:2px 4px}
+.game-cancre .serre b{font-size:34px}
+.game-cancre .serre .mot{font-size:17px}
+.game-cancre .serre .mot.tres-long{font-size:14px}
+.game-cancre .bond b{animation:cancre-bond .35s}
+.game-cancre .bond2 b{animation:cancre-bond2 .35s}
+.game-cancre .tableau .perdu{opacity:.5}
+.game-cancre .gagne b,.game-cancre .gagne .mot{color:var(--jaune)}
+.game-cancre .tableau .gagne::after,.game-cancre .tableau .egal::after{content:'';position:absolute;inset:-5px -3px;border:4px solid var(--jaune);border-radius:46% 54% 48% 52%/20% 26% 18% 24%;animation:cancre-entoure .6s backwards;pointer-events:none}
+.game-cancre .tableau .egal::after{border-color:var(--craie);border-style:dashed}
+.game-cancre .sort{padding:12px 14px;border-radius:12px;background:#ffffff24;text-align:center;font-weight:800;font-size:18px;line-height:1.3;animation:cancre-monte .35s}
+.game-cancre .sort.bien{background:var(--jaune);color:var(--encre)}
+.game-cancre .sort.mal{background:#ff8b80;color:#3d0a0c}
+.game-cancre[data-phase=judge] .sort{background:var(--encre);color:#fff}
+.game-cancre[data-phase=write] .sort{background:var(--encre);color:#fff}
+/* L'échelle */
+.game-cancre .echelle{--rang:calc(100% / 11);position:relative;flex:1 0 330px;margin-top:14px}
+.game-cancre .echelle::before,.game-cancre .echelle::after{content:'';position:absolute;top:-10px;bottom:0;width:9px;border-radius:5px;background:linear-gradient(90deg,#e9ad68,#b9783f)}
+.game-cancre .echelle::before{left:46px}
+.game-cancre .echelle::after{right:2px}
+.game-cancre .echelle ol{list-style:none;margin:0;padding:0;height:100%;display:grid;grid-template-rows:repeat(11,1fr)}
+.game-cancre .echelle li{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.game-cancre .echelle li::after{content:'';position:absolute;left:50px;right:5px;bottom:0;height:6px;border-radius:3px;background:#c98a4c}
+.game-cancre .echelle b{width:40px;text-align:end;font:800 17px/1 var(--body);translate:0 5px;font-variant-numeric:tabular-nums}
+.game-cancre .echelle small{position:absolute;right:16px;bottom:8px;font-size:13px;font-weight:700;color:var(--jaune);opacity:.85}
+.game-cancre .echelle .palier::after{left:40px;right:-6px;height:9px;background:var(--jaune)}
+.game-cancre .echelle .palier b,.game-cancre .echelle .haut b{color:var(--jaune)}
+.game-cancre .echelle .palier b{width:32px}
+.game-cancre .echelle .haut b{font-size:28px;translate:0 8px}
+.game-cancre .echelle .haut::after{background:var(--jaune)}
+.game-cancre .echelle .coin b{font-size:14px;translate:0 -9px;text-align:center}
+.game-cancre .echelle .occupe small{display:none}
+.game-cancre .echelle .coin::after{left:0;right:0;background:#b9783f}
+.game-cancre .grimpeur{position:absolute;bottom:calc(var(--n) * var(--rang) + 5px);left:calc(60px + (100% - 76px) * var(--x));width:calc((100% - 76px) * var(--slot));translate:-50% 0;display:flex;align-items:flex-end;justify-content:center;gap:3px;transition:bottom .5s cubic-bezier(.3,1.5,.5,1),left .4s}
+.game-cancre .grimpeur .tete{width:clamp(28px,4.8vh,38px);transition:rotate .3s}
+.game-cancre .grimpeur .nom{flex:0 1 auto;min-width:0;margin-bottom:4px;padding:0 6px;border-radius:999px;background:#14292599}
+.game-cancre .grimpeur.moi{z-index:1}
+.game-cancre .grimpeur.moi .nom{background:var(--jaune);color:var(--encre)}
+.game-cancre .foule:not(.moi) .nom{display:none}
+.game-cancre :is(.serres,.foule){flex-direction:column;align-items:center;gap:0}
+.game-cancre :is(.serres,.foule) .nom{flex:none;margin:-9px 0 -3px;padding:0 4px;font-size:11px;background:#142925d9;position:relative}
+.game-cancre .foule .nom{overflow:visible;max-width:none}
+.game-cancre .grimpe .tete{animation:cancre-grimpe .5s}
+.game-cancre .chute{transition-timing-function:cubic-bezier(.6,0,1,.7),ease}
+.game-cancre .chute .tete{animation:cancre-chute .5s}
+/* Le bulletin */
+#game:has(.game-cancre) .veil{background:var(--papier) linear-gradient(#dfe3f7 1px,transparent 1px) 0 0/100% 32px;color:var(--encre)}
+#game:has(.game-cancre) .veil h2{font:800 clamp(26px,8vw,36px)/1.1 var(--body);letter-spacing:-.02em}
+#game:has(.game-cancre) .veil .big{width:min(100%,420px);background:var(--bic);color:#fff;font:800 20px/1.2 var(--body);border-radius:14px}
+#game:has(.game-cancre) .veil .big+.big{background:none;color:var(--bic);border:3px solid var(--bic)}
+.game-cancre-bulletin{list-style:none;margin:0;padding:0;width:min(100%,460px);background:#fff;border:3px solid var(--encre);border-radius:6px;box-shadow:6px 6px 0 #1b214522;text-align:start}
+.game-cancre-bulletin li{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;padding:7px 12px;border-bottom:1px solid #c5c9e6}
+.game-cancre-bulletin li:last-child{border:0}
+.game-cancre-bulletin .moi{background:#fff3b8}
+.game-cancre-bulletin b{display:block;font-weight:800;line-height:1.2}
+.game-cancre-bulletin em{display:block;font:400 13px/1.65 var(--plume);color:var(--rouge)}
+.game-cancre-bulletin strong{font:800 24px/1 var(--body);color:var(--rouge);font-variant-numeric:tabular-nums}
+@keyframes cancre-presse{0%{transform:scale(1.35)}40%{transform:none}}
+@keyframes cancre-saute{40%{transform:translateY(-12px)}}
+@keyframes cancre-surgit{from{transform:translateY(60%);opacity:0}}
+@keyframes cancre-louche{0%,28%{transform:none}36%,62%{transform:translate(9px,2px)}70%,90%{transform:translate(-9px,2px)}}
+@keyframes cancre-oreille{0%,8%,100%{transform:none}4%{transform:rotate(-14deg)}}
+@keyframes cancre-tampon{from{transform:scale(1.7);opacity:0}}
+@keyframes cancre-pose{from{transform:translateY(-26px) rotate(7deg);opacity:0}}
+@keyframes cancre-tombe{from{transform:translateY(-34px);opacity:0}}
+@keyframes cancre-bond{40%{transform:scale(1.5) rotate(-6deg)}}
+@keyframes cancre-bond2{40%{transform:scale(1.5) rotate(6deg)}}
+@keyframes cancre-entoure{from{clip-path:inset(-9px 100% -9px -9px)}to{clip-path:inset(-9px)}}
+@keyframes cancre-monte{from{transform:translateY(16px);opacity:0}}
+@keyframes cancre-grimpe{25%{rotate:-14deg}60%{rotate:12deg}}
+@keyframes cancre-chute{40%{rotate:-32deg}75%{rotate:24deg}}
+@media(max-height:620px){.game-cancre header{padding-top:8px}.game-cancre .chrono{padding-top:9px}.game-cancre .scene{padding-block:8px;gap:10px}.game-cancre[data-phase=ready] h2{font-size:36px}.game-cancre[data-phase=ready] .detail{font-size:16px;margin:0}.game-cancre .regles{gap:7px;padding:20px 12px 10px}.game-cancre .regles i{height:38px}.game-cancre .regles li{font-size:15px}.game-cancre input{height:62px}.game-cancre form{gap:12px}.game-cancre .classe .tete{width:36px}.game-cancre .echelle{flex-basis:290px}.game-cancre .sort{padding:8px 10px;font-size:16px}.game-cancre .big{min-height:50px}}
+@media(max-height:700px){.game-cancre[data-phase=judge] .nombreuse{grid-template-columns:repeat(12,1fr);gap:2px}.game-cancre[data-phase=judge] .nombreuse .nom{display:none}.game-cancre[data-phase=judge] .nombreuse .tete{width:100%;max-width:28px}.game-cancre .duel .papier{padding-block:9px;font-size:23px}}
+@media(orientation:landscape) and (max-height:500px){.game-cancre{overflow:auto}.game-cancre .scene{flex:none;overflow:visible;mask-image:none}.game-cancre .heros{padding-top:96px}.game-cancre :is(.cancre,.mains){width:150px}}
+@media(prefers-reduced-motion:reduce){.game-cancre *,.game-cancre *::before,.game-cancre *::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}

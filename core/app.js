@@ -14,7 +14,7 @@ let session = null; // dernier état reçu de l'arbitre
 let mounted = null; // { id, view } : le jeu affiché
 let shownTurn = null; // dernière étape montrée au joueur
 let link = null; // { send, close } vers l'arbitre
-let isHost = false, code = '';
+let isHost = false, isTv = false, code = '';
 
 const token = load('jeton') || Array.from(crypto.getRandomValues(new Uint8Array(12)), (n) => n.toString(36)).join('');
 save('jeton', token);
@@ -29,8 +29,9 @@ function ready() {
   save('prenom', name);
   return name;
 }
-function enter(host, text) {
-  isHost = host; session = null; shownTurn = null;
+function enter(host, text, tv = false) {
+  isHost = host; isTv = tv;
+  document.body.classList.toggle('tv', tv); session = null; shownTurn = null;
   UI.stayAwake(true);
   $('people').replaceChildren(); $('games').replaceChildren(); $('invite').hidden = true;
   $('lobbyState').textContent = text;
@@ -43,6 +44,8 @@ function exit() {
   link = null;
   if (closing) closing.close();
   unmount(); UI.stayAwake(false);
+  document.body.classList.remove('tv');
+  if (document.fullscreenElement) document.exitFullscreen().catch((e) => console.warn('Plein écran', e));
   history.replaceState(null, '', location.pathname);
   drawHome(); UI.show('home');
 }
@@ -68,6 +71,8 @@ async function hostTeam(saved = null) {
       else net.send(conn, msg);
     },
     onChange: (s) => save('equipe', { ...s, code }),
+    memory: load('memoire') ?? {},
+    onMemory: (m) => save('memoire', m),
   });
   net = Net.host({
     code, resume: Boolean(saved),
@@ -86,13 +91,23 @@ async function hostTeam(saved = null) {
 }
 function joinTeam() {
   const name = ready();
-  if (!name) return;
+  if (name) connect({ t: 'hello', token, name });
+}
+// Une télé regarde la partie. Son jeton est à part : un onglet voisin peut être celui d'un joueur.
+function joinAsTv() {
+  Sound.unlock(); homeError('');
+  if (!Net.supported()) { homeError('Ce navigateur ne peut pas se relier aux téléphones. Branche plutôt un ordinateur sur la télé.'); return; }
+  if (connect({ t: 'hello', token: 'tv-' + token, name: 'Télé', tv: true })) {
+    document.documentElement.requestFullscreen?.().catch((e) => console.warn('Plein écran', e));
+  }
+}
+function connect(greeting) {
   code = Net.cleanCode($('code').value);
-  if (code.length !== 4) { homeError('Le code de l’équipe compte 4 lettres.'); $('code').focus(); return; }
-  enter(false, 'Connexion à l’équipe…');
+  if (code.length !== 4) { homeError('Le code de l’équipe compte 4 lettres.'); $('code').focus(); return false; }
+  enter(false, 'Connexion à l’équipe…', Boolean(greeting.tv));
   const net = link = Net.join({
     code,
-    onOpen: () => { drawInvite(); net.send({ t: 'hello', token, name }); },
+    onOpen: () => { drawInvite(); net.send(greeting); },
     onMessage: receive,
     onMissing: () => { exit(); homeError(`Aucune équipe avec le code ${code}. Vérifie les lettres.`); },
     onLost: (was) => {
@@ -102,6 +117,7 @@ function joinTeam() {
       if (mounted) { mounted.view.stop(); UI.veil('Un instant…', text); }
     },
   });
+  return true;
 }
 
 // --- L'équipe et le choix du jeu ---
@@ -110,11 +126,11 @@ function drawInvite() {
   qr.addData(location.href.split('#')[0] + '#' + code); qr.make();
   $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
   $('bigCode').textContent = code; $('smallCode').textContent = code;
-  $('invite').open = isHost; $('invite').hidden = false;
+  $('invite').open = isHost || isTv; $('invite').hidden = false;
 }
 function drawLobby() {
   const { team, turn } = session, here = team.filter((p) => p.on).length;
-  if (turn > 0 && $('lobby').hidden) $('invite').open = false; // de retour d'un jeu : place au choix du suivant
+  if (turn > 0 && $('lobby').hidden && !isTv) $('invite').open = false; // de retour d'un jeu : place au choix du suivant
   $('people').replaceChildren(...[...team].sort((a, b) => b.wins - a.wins).map((p) => {
     const item = el('li', p.name, { className: p.on ? '' : 'away' });
     if (p.wins) item.append(el('b', ` 🏆 ${p.wins}`));
@@ -171,7 +187,9 @@ function mount(id, module) {
     quitLabel: isHost ? 'Changer de jeu' : 'Quitter',
     onQuit: () => { if (isHost) link.send({ t: 'menu' }); else exit(); },
   });
-  mounted = { id, view: module.mount({ root, send: sendMove, finish }) };
+  // Sur une télé, un jeu peut offrir une vue d'ensemble ; sinon, on montre celle d'un spectateur.
+  const open = (isTv && module.mountTv) || module.mount;
+  mounted = { id, view: open({ root, send: sendMove, finish }) };
   if (music && isHost) Sound.startMusic();
 }
 function unmount() {
@@ -212,6 +230,7 @@ function drawHome() {
 $('logos').textContent = GAMES.map((g) => g.emoji).join(' ');
 $('create').onclick = () => hostTeam();
 $('join').onclick = joinTeam;
+$('tv').onclick = joinAsTv;
 $('code').oninput = () => { $('code').value = Net.cleanCode($('code').value); };
 $('leave').onclick = exit;
 $('solo').onclick = async () => {

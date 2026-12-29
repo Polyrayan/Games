@@ -106,3 +106,25 @@ test('reprise : dès que tout le monde est revenu, le jeu repart à son rythme',
     assert.ok(delays.at(-1) > 5000 && delays.at(-1) < 60000, `${game} ${delays}`);
   }
 });
+test('une télé regarde sans jouer, sans prendre de place, et ne peut rien envoyer', () => {
+  const r = setup({ names: Array.from({ length: 12 }, (_, i) => 'J' + i) });
+  r.room.receive('tele', { t: 'hello', token: 'tv', name: 'Télé', tv: true });
+  assert.equal(r.last('tele').team.length, 12);
+  r.host({ t: 'start', game: 'cancre' });
+  assert.equal(r.last('tele').you, null);
+  assert.equal(r.state().players.length, 12);
+  r.fire();
+  r.room.receive('tele', { t: 'play', turn: r.last().turn, m: { t: 'answer', text: 'x' } });
+  assert.deepEqual(r.state().placed, []);
+  r.say(1, { t: 'answer', text: 'secret' });
+  assert.deepEqual(r.inbox.tele.at(-1).m, { t: 'answer', who: 1 });
+  assert.ok(!JSON.stringify(r.inbox.tele).includes('secret'));
+  const before = r.inbox.tele.length;
+  r.room.leave('tele'); r.room.leave('c3');
+  assert.equal(r.inbox.tele.length, before);
+});
+test('quatre télés au plus', () => {
+  const r = setup();
+  for (let i = 0; i < 5; i++) r.room.receive('tv' + i, { t: 'hello', token: 'x' + i, tv: true });
+  assert.equal(r.inbox.tv4.at(-1).t, 'full');
+});

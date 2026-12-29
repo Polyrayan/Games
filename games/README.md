@@ -19,7 +19,8 @@ Fonctions pures : elles renvoient un nouvel état, sans écran, ni son, ni `Date
 | `wait(state, ctx)` | `{ ms }` avant `timeout` ; avec `{ who, awayMs }`, délai plus court si ce joueur est déconnecté |
 | `timeout(state, ctx)` | le délai est écoulé → une réponse. Obligatoire : c'est ce qui évite les parties bloquées |
 | `winners(state)` | `null` tant que ça joue, sinon les `pid` gagnants (un trophée chacun) |
-| `view(state, pid)` | facultatif : ce que ce joueur a le droit de voir (`pid` vaut `null` pour un spectateur) |
+| `view(state, pid, ctx)` | facultatif : ce que ce joueur a le droit de voir (`pid` vaut `null` pour un spectateur) |
+| `remember(state, past)` | facultatif : ce que le jeu retient d'une partie à l'autre (objet JSON), gardé sur le téléphone de l'hôte et rendu à `create` dans `ctx.past` (`null` la première fois) |
 | `revive(state, ctx)` | facultatif : si l'état contient une heure, la recalculer après une mise en veille de l'hôte ; tous les écrans reçoivent alors `update` avec `ev` à `null` |
 
 Une réponse est soit une **étape**, `{ state, ev }`, envoyée à tous avec l'événement à raconter, soit une
@@ -35,6 +36,9 @@ Une réponse est soit une **étape**, `{ state, ev }`, envoyée à tous avec l'�
 | `tell(m)` | mise à jour discrète |
 | `stop()` | tout couper : sons, minuteries, animations |
 | `hide()`, `destroy()` | facultatifs : téléphone mis en veille, jeu quitté |
+
+`mountTv({ root, send, finish })`, facultatif, renvoie les mêmes fonctions pour une vue d'ensemble sur téléviseur
+(`me` y vaut toujours `null`). Sans elle, la télé montre l'écran d'un spectateur.
 
 `send(m)` parle à l'arbitre, `finish({ title, detail, content })` affiche la fin commune.
 Outils : `core/ui.js` (voile, prénoms, `createTimeline`) et `core/audio.js` (`Sound.add` pour ses propres sons).

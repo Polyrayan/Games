@@ -1,13 +1,15 @@
 // L'arbitre commun : tourne sur le téléphone de l'hôte. Il garde l'équipe et les trophées d'un jeu
 // à l'autre, et confie les règles au jeu en cours. Il ne connaît ni le réseau, ni l'écran, ni aucun jeu.
 // Ce qu'un jeu doit fournir est décrit dans games/README.md.
-const MAX = 12, NAME_MAX = 12;
+const MAX = 12, NAME_MAX = 12, SCREENS_MAX = 4;
 const RESUME_MS = 60000, FROZEN_MS = 2000, STALE_MS = 10 * 60000;
 
 export function createRoom({
   send, games, rng = Math.random, setTimer = setTimeout, clearTimer = clearTimeout, now = Date.now, saved = null, onChange = () => {},
+  memory = {}, onMemory = () => {}, // ce que chaque jeu retient d'une partie à l'autre
 }) {
   let seats = saved ? saved.seats.map((s) => ({ ...s, conn: null })) : []; // { token, name, conn, pid, wins }
+  let screens = []; // connexions des télés : elles regardent, sans prendre de place dans l'équipe
   let play = saved ? restore(saved) : null; // { id, state, over }
   let turn = saved ? saved.turn + 1 : 0; // numéro d'étape : écarte les messages en retard
   let timer = null, due = Infinity;
@@ -28,10 +30,12 @@ export function createRoom({
   // --- Diffusion ---
   function sync(ev = null) {
     const team = seats.map((s) => ({ name: s.name, on: s.conn !== null, pid: s.pid, wins: s.wins }));
-    online().forEach((s) => send(s.conn, {
-      t: 'sync', turn, ev, team, you: s.pid,
-      play: play && { ...play, state: rules().view ? rules().view(play.state, s.pid) : play.state },
-    }));
+    const show = (conn, pid) => send(conn, {
+      t: 'sync', turn, ev, team, you: pid,
+      play: play && { ...play, state: rules().view ? rules().view(play.state, pid, context()) : play.state },
+    });
+    online().forEach((s) => show(s.conn, s.pid));
+    screens.forEach((conn) => show(conn, null));
     onChange({ seats: seats.map(({ token, name, pid, wins }) => ({ token, name, pid, wins })), play, turn, at: now() });
   }
   function step(state, ev) {
@@ -39,6 +43,10 @@ export function createRoom({
     if (winners) seats = seats.map((s) => (winners.includes(s.pid) ? { ...s, wins: s.wins + 1 } : s));
     play = { ...play, state, over: Boolean(winners) };
     turn++;
+    if (rules().remember) {
+      memory = { ...memory, [play.id]: rules().remember(state, memory[play.id] ?? null) };
+      onMemory(memory);
+    }
     sync(ev); arm();
   }
   // Réponse d'un jeu : avec « ev », nouvelle étape pour tous ; sans, simple mise à jour discrète.
@@ -47,7 +55,8 @@ export function createRoom({
     if (outcome.ev) { step(outcome.state, outcome.ev); return; }
     play = { ...play, state: outcome.state };
     if (outcome.tell) {
-      online().filter((s) => s.pid === null || s.pid !== outcome.except).forEach((s) => send(s.conn, { t: 'tell', turn, m: outcome.tell }));
+      const told = online().filter((s) => s.pid === null || s.pid !== outcome.except).map((s) => s.conn);
+      [...told, ...screens].forEach((conn) => send(conn, { t: 'tell', turn, m: outcome.tell }));
     }
     if (!outcome.keepTimer) arm();
   }
@@ -88,7 +97,7 @@ export function createRoom({
     if (playing.length < 2) return;
     seats = seats.map((s) => { const i = playing.indexOf(s); return { ...s, pid: i < 0 ? null : i }; });
     play = { id, state: null, over: false };
-    step(games[id].create(playing.map((s) => s.name), context()), { kind: 'start' });
+    step(games[id].create(playing.map((s) => s.name), { ...context(), past: memory[id] ?? null }), { kind: 'start' });
   }
   function menu() {
     if (!play) return;
@@ -107,7 +116,15 @@ export function createRoom({
     for (let n = 2; others.some((s) => sameName(s.name, name)); n++) name = `${base.slice(0, NAME_MAX - 3)} ${n}`;
     return name;
   }
+  function welcomeScreen(conn) {
+    if (!screens.includes(conn)) {
+      if (screens.length >= SCREENS_MAX) { send(conn, { t: 'full' }); return; }
+      screens = [...screens, conn];
+    }
+    sync();
+  }
   function hello(conn, msg) {
+    if (msg.tv === true && !seatOf(conn)) { welcomeScreen(conn); return; }
     const token = String(msg.token ?? '').slice(0, 64), name = cleanName(msg.name);
     if (!token) return;
     const known = seats.find((s) => s.token === token)
@@ -127,6 +144,7 @@ export function createRoom({
     if (now() < graceEnd) arm(); else presence(seatOf(conn).pid);
   }
   function leave(conn) {
+    screens = screens.filter((c) => c !== conn);
     const seat = seatOf(conn);
     if (!seat) return;
     patchSeat(seat.token, { conn: null });

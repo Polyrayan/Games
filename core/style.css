@@ -92,3 +92,20 @@ button.card:active{transform:translateY(4px);box-shadow:none}
   .top{flex-wrap:wrap;justify-content:flex-end;gap:4px 8px;padding:6px 12px}
   .chips{order:1;flex:1 0 100%;font-size:14px;line-height:1.35;column-gap:10px}
 }
+
+/* Sur une télé : le QR code en grand, l'équipe et les jeux à côté */
+.tv main{max-width:none}
+.tv #lobby{min-height:100%}
+.tv #lobby .sheet{grid-template-columns:minmax(0,42vw) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:2vh 4vw;padding:5vh 5vw;align-content:center}
+.tv #invite{grid-row:1/-1;grid-column:1;align-self:center;font-size:2.4vh}
+.tv #invite summary,.tv .cta,.tv #lobby .hint{display:none}
+.tv #qr{width:min(38vw,58vh)}
+.tv #bigCode{font-size:13vh}
+.tv #lobby h2{font-size:9vh;text-align:start}
+.tv #lobbyState{font-size:3.4vh;text-align:start}
+.tv #people{justify-content:flex-start;align-content:flex-start}
+.tv #people li{font-size:3vh;padding:1vh 2.4vh}
+.tv #games{grid-template-columns:1fr 1fr}
+.tv .card{font-size:2.8vh;padding:1.2vh 1.6vh}
+.tv .card small{display:none}
+.tv .card i{font-size:4.4vh}

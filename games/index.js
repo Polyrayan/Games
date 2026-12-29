@@ -5,6 +5,7 @@ export const GAMES = [
   { id: 'mamie', emoji: '👵', name: 'Chut, Mamie dort !', pitch: 'Fais plus de bruit que les autres, sans la réveiller.' },
   { id: 'patate', emoji: '🥔', name: 'La patate chaude', pitch: 'Refile-la avant qu’elle n’explose.' },
   { id: 'briques', emoji: '🧱', name: 'Plein le sac !', pitch: 'Devine combien de briques les autres cachent, et bâtis ta maison.' },
+  { id: 'cancre', emoji: '✏️', name: 'Le Cancre', pitch: 'Ne réponds pas juste : réponds comme les autres.' },
 ];
 
 export async function loadReferees() {
